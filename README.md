@@ -6,7 +6,7 @@ Padavan-K2P-Custom（精简版）
 2. 后台账号密码修改：保留原“系统管理 → 系统”中修改后台账号密码的 UI。
 3. 精简裁剪（相对原项目1）：
   - 移除科学上网类：Shadowsocks、V2Ray、Xray、Trojan、SS-Obfs、SS-Server；
-  - 移除 FRP 内网穿透：FRPC、FRPS、NPC；
+  - 移除 FRP 内网穿透：FRPS、NPC；
   - 移除 AliDDNS（阿里云动态域名）；
   - 保留 ZeroTier（CONFIG_FIRMWARE_INCLUDE_ZEROTIER=y），并在编译前自动将内置版本由 1.10.2 升级为 1.10.6（上游仓库 trunk/user/zerotier/ 已自带 ZeroTierOne-1.10.6.tar.gz，原有 5 个补丁可全部直接应用）；
   - 保持 IPv6 开启（CONFIG_FIRMWARE_ENABLE_IPV6=y）。
