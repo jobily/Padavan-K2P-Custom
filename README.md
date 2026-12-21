@@ -1,4 +1,4 @@
-# Padavan-K2P-Custom1
+# Padavan-K2P-Custom
 Padavan-K2P-Custom（精简版）
 基于 yer2018/Padavan-K2P（上游为 fightroad/Padavan-KVR）的 K2P 定制构建，通过 GitHub Actions 云端编译（工作流：.github/workflows/Build-Padavan-K2P-custom.yml）。
 定制内容
