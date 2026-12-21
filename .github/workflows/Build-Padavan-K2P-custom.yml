@@ -119,7 +119,7 @@ jobs:
         #以下选项是定义你需要的功能（y=集成,n=忽略），重新写入到.config文件
         # 保留：ZeroTier 内网穿透   FRPC
         echo "CONFIG_FIRMWARE_INCLUDE_ZEROTIER=y" >> .config
-        # echo "CONFIG_FIRMWARE_INCLUDE_FRPC=y" >> .config
+        echo "CONFIG_FIRMWARE_INCLUDE_FRPC=y" >> .config
 
         # 精简移除：科学上网类（SS / V2Ray / Xray / Trojan / SS-Obfs）
         echo "CONFIG_FIRMWARE_INCLUDE_SHADOWSOCKS=n" >> .config
@@ -130,7 +130,7 @@ jobs:
         echo "CONFIG_FIRMWARE_INCLUDE_SSSERVER=n" >> .config
 
         # 精简移除：FRP 内网穿透（FRPS / NPC）与 AliDDNS  
-        echo "CONFIG_FIRMWARE_INCLUDE_FRPC=n" >> .config
+        # echo "CONFIG_FIRMWARE_INCLUDE_FRPC=n" >> .config
         echo "CONFIG_FIRMWARE_INCLUDE_FRPS=n" >> .config
         echo "CONFIG_FIRMWARE_INCLUDE_NPC=n" >> .config
         echo "CONFIG_FIRMWARE_INCLUDE_ALIDDNS=n" >> .config
@@ -141,7 +141,7 @@ jobs:
         # 防呆校验
         grep -q '^CONFIG_FIRMWARE_ENABLE_IPV6=y' .config || { echo "IPv6 未开启"; exit 1; }
         grep -q '^CONFIG_FIRMWARE_INCLUDE_ZEROTIER=y' .config || { echo "ZeroTier 未开启"; exit 1; }
-        for k in SHADOWSOCKS TROJAN V2RAY XRAY SSOBFS FRPC FRPS NPC ALIDDNS; do
+        for k in SHADOWSOCKS TROJAN V2RAY XRAY SSOBFS FRPS NPC ALIDDNS; do
           grep -q "^CONFIG_FIRMWARE_INCLUDE_${k}=n" .config || { echo "${k} 未关闭"; exit 1; }
         done
 
