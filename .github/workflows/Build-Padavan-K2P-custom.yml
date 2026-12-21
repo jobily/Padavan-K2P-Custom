@@ -127,8 +127,8 @@ jobs:
         echo "CONFIG_FIRMWARE_INCLUDE_SSOBFS=n" >> .config
         echo "CONFIG_FIRMWARE_INCLUDE_SSSERVER=n" >> .config
 
-        # 精简移除：FRP 内网穿透（FRPC / FRPS / NPC）与 AliDDNS
-        echo "CONFIG_FIRMWARE_INCLUDE_FRPC=n" >> .config
+        # 精简移除：FRP 内网穿透（FRPS / NPC）与 AliDDNS
+        # echo "CONFIG_FIRMWARE_INCLUDE_FRPC=n" >> .config
         echo "CONFIG_FIRMWARE_INCLUDE_FRPS=n" >> .config
         echo "CONFIG_FIRMWARE_INCLUDE_NPC=n" >> .config
         echo "CONFIG_FIRMWARE_INCLUDE_ALIDDNS=n" >> .config
@@ -171,8 +171,9 @@ jobs:
           - 系统管理-服务：定时唤醒 WOL（cron + ether-wake）
           - ZeroTier 内网穿透（已升级至 1.10.6，原 1.10.2）
           - IPv6（CONFIG_FIRMWARE_ENABLE_IPV6=y）
+          - FRPC
           - 内部网络-LAN-DHCP 服务器：手动指定 IP 的 DHCP 列表 + 启用静态 ARP 绑定（IP-MAC 绑定）
           移除：
           - 科学上网类：Shadowsocks / V2Ray / Xray / Trojan / SS-Obfs
-          - 内网穿透：FRPC / FRPS / NPC
+          - 内网穿透：FRPS / NPC
           - AliDDNS 阿里云动态域名
